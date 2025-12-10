@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculatrice + Code Secret</title>
+
+<style>
+    body {
+        background: #f5f5f5;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .calculator {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    #display {
+        width: 260px;
+        height: 50px;
+        font-size: 24px;
+        margin-bottom: 10px;
+        text-align: right;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+    }
+
+    .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 65px);
+        gap: 10px;
+    }
+
+    button {
+        font-size: 22px;
+        padding: 15px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background: #e0e0e0;
+    }
+
+    button.operator {
+        background: #ff9900;
+        color: white;
+    }
+
+    button.equal {
+        background: #008000;
+        color: white;
+        font-weight: bold;
+    }
+
+    button.clear {
+        background: #cc0000;
+        color: white;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="calculator">
+    <input type="text" id="display" disabled>
+
+    <div class="buttons">
+        <button onclick="press('7')">7</button>
+        <button onclick="press('8')">8</button>
+        <button onclick="press('9')">9</button>
+        <button class="operator" onclick="press('/')">/</button>
+
+        <button onclick="press('4')">4</button>
+        <button onclick="press('5')">5</button>
+        <button onclick="press('6')">6</button>
+        <button class="operator" onclick="press('*')">*</button>
+
+        <button onclick="press('1')">1</button>
+        <button onclick="press('2')">2</button>
+        <button onclick="press('3')">3</button>
+        <button class="operator" onclick="press('-')">-</button>
+
+        <button onclick="press('0')">0</button>
+        <button onclick="press('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+        <button class="operator" onclick="press('+')">+</button>
+
+        <button class="clear" onclick="clearDisplay()" style="grid-column: span 4;">C</button>
+    </div>
+</div>
+
+<script>
+    let display = document.getElementById("display");
+
+    // Code secret
+    const secretCode = "12345";
+
+    // Redirection
+    const redirectLink = "https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.xnxx.com/&ved=2ahUKEwjomfWTgLSRAxUy2TgGHR1HKZoQFnoECCwQAQ&usg=AOvVaw1Y-UHoE0PhRRFafIykJ6M8";
+
+    function press(value) {
+        display.value += value;
+    }
+
+    function clearDisplay() {
+        display.value = "";
+    }
+
+    function calculate() {
+        const content = display.value;
+
+        // Code secret → redirection
+        if (content === secretCode) {
+            window.location.href = redirectLink;
+            return;
+        }
+
+        // Condition spéciale : 5 + 33
+        if (content === "5+33") {
+            display.value = "FAKIN BARSSA BY YEUSSF ET HALA MADRID ✓";
+            return;
+        }
+
+        // Calcul normal
+        try {
+            display.value = eval(content);
+        } catch {
+            display.value = "Erreur";
+        }
+    }
+</script>
+
+</body>
+</html>
